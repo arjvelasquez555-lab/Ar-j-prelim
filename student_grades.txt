@@ -1,0 +1,3 @@
+Name: Ar-j Velasquez | Grade: 99 | Letter: A | Status: PASSED
+Name: Mark Dison Lizardo | Grade: 75 | Letter: C | Status: PASSED
+Name: Maricar Celajes | Grade: 70 | Letter: D | Status: FAILED
