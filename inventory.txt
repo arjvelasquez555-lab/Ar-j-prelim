@@ -1,0 +1,3 @@
+Product: Rice | Price: ₱20.00 | Category: Budget | Stock: 50 | Status: OK
+Product: Friend Chicken | Price: ₱50.00 | Category: Mid-range | Stock: 10 | Status: OK
+Product: Pansit Malabon Bilao | Price: ₱500.00 | Category: Premium | Stock: 20 | Status: OK

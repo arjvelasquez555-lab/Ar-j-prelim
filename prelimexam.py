@@ -1,54 +1,45 @@
-def get_letter_grade(grade):
-    # Logic to convert numerical score to a letter grade
-    if grade >= 90:
-        return "A"
-    elif grade >= 80:
-        return "B"
-    elif grade >= 75:
-        return "C"
-    elif grade >= 60:
-        return "D"
+def get_price_category(price):
+    if price < 50:
+        return "Budget"
+    elif price < 500:
+        return "Mid-range"
     else:
-        return "F"
+        return "Premium"
 
 
-def check_pass_or_fail(grade):
-    # Logic to determine if the student passed or failed
-    if grade >= 75:
-        return "PASSED"
+def check_stock_level(quantity):
+    if quantity >= 10:
+        return "OK"
     else:
-        return "FAILED"
+        return "LOW STOCK - Reorder needed"
 
 
-def save_student_record(first_name, last_name, grade, letter_grade, status):
-    # Logic to record the data permanently
-    with open("student_grades.txt", "a") as file:
+def save_product_record(name, price, category, quantity, stock_status):
+    with open("inventory.txt", "a", encoding="utf-8") as file:
         file.write(
-            f"Name: {first_name} {last_name} | "
-            f"Grade: {grade} | "
-            f"Letter: {letter_grade} | "
-            f"Status: {status}\n"
+            f"Product: {name} | "
+            f"Price: ₱{price:.2f} | "
+            f"Category: {category} | "
+            f"Stock: {quantity} | "
+            f"Status: {stock_status}\n"
         )
 
 
 while True:
-    # INPUT SECTION
-    first_name = input("Enter student's first name: ")
-    last_name = input("Enter student's last name: ")
-    grade = int(input("Enter student's grade (0-100): "))
+    product_name = input("Enter product name: ")
+    price = float(input("Enter product price (in pesos): "))
+    quantity = int(input("Enter quantity in stock: "))
 
-    # PROCESSING SECTION
-    letter_grade = get_letter_grade(grade)
-    status = check_pass_or_fail(grade)
+    category = get_price_category(price)
+    stock_status = check_stock_level(quantity)
 
-    # OUTPUT SECTION
-    print("\nLetter Grade:", letter_grade)
-    print("Status:", status)
+    print("\nPrice Category:", category)
+    print("Stock Status:", stock_status)
 
-    save_student_record(first_name, last_name, grade, letter_grade, status)
-    print("Record saved successfully!\n")
+    save_product_record(product_name, price, category, quantity, stock_status)
+    print("Product saved to inventory!\n")
 
-    choice = input("Do you want to add another student? (yes/no): ").lower()
+    choice = input("Add another product? (yes/no): ").lower()
     if choice != "yes":
-        print("All student records have been saved. Goodbye!")
+        print("Inventory update complete. Goodbye!")
         break
